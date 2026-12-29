@@ -1,0 +1,19 @@
+@model InventarioTI.Web.Models.Area
+
+@{
+    ViewData["Title"] = "Detalle del área";
+}
+
+<h1>Detalle del área</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Nombre)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Descripcion)</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>

@@ -1,0 +1,25 @@
+@model InventarioTI.Web.Models.Area
+
+@{
+    ViewData["Title"] = "Borrar área";
+}
+
+<h1>Borrar área</h1>
+
+<div class="alert alert-warning">
+    ¿Seguro que quieres borrar esta área? Esta acción no se puede deshacer.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Nombre)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Descripcion)</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sí, borrar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
