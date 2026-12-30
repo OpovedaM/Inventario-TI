@@ -26,8 +26,10 @@ public class Empleado
     public string? Cargo { get; set; }
 
     public bool Activo { get; set; } = true;
-
+[Required(ErrorMessage = "El área es obligatoria")]
     [Display(Name = "Área")]
     public int AreaId { get; set; }
+    [Display(Name = "Área")]
     public Area? Area { get; set; }
+
 }

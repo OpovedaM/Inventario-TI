@@ -126,24 +126,30 @@ namespace InventarioTI.Web.Controllers
 
             return View(area);
         }
-
-        // POST: Areas/Delete/5  -> borra después de confirmar
+                // POST: Areas/Delete/5  -> borra después de confirmar
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var area = await _context.Areas.FindAsync(id);
-            if (area != null)
+            if (area == null)
             {
-                _context.Areas.Remove(area);
+                return RedirectToAction(nameof(Index));
             }
 
+            int cantidadEmpleados = await _context.Empleados.CountAsync(e => e.AreaId == id);
+            if (cantidadEmpleados > 0)
+            {
+                ViewData["Error"] = $"No se puede borrar el área \"{area.Nombre}\" porque tiene {cantidadEmpleados} empleado(s). Primero cámbialos de área.";
+                return View("Delete", area);
+            }
+
+            _context.Areas.Remove(area);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-
-        // Revisa si ya existe OTRA área con el mismo nombre
-        private async Task ValidarNombreUnicoAsync(Area area)
+       
+               private async Task ValidarNombreUnicoAsync(Area area)
         {
             if (string.IsNullOrWhiteSpace(area.Nombre))
             {

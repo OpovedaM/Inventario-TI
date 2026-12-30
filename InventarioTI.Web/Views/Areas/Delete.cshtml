@@ -2,13 +2,21 @@
 
 @{
     ViewData["Title"] = "Borrar área";
+    var error = ViewData["Error"] as string;
 }
 
 <h1>Borrar área</h1>
 
-<div class="alert alert-warning">
-    ¿Seguro que quieres borrar esta área? Esta acción no se puede deshacer.
-</div>
+@if (error != null)
+{
+    <div class="alert alert-danger">@error</div>
+}
+else
+{
+    <div class="alert alert-warning">
+        ¿Seguro que quieres borrar esta área? Esta acción no se puede deshacer.
+    </div>
+}
 
 <dl class="row">
     <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
@@ -20,6 +28,9 @@
 
 <form asp-action="Delete">
     <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Sí, borrar</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    @if (error == null)
+    {
+        <button type="submit" class="btn btn-danger">Sí, borrar</button>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
 </form>

@@ -1,0 +1,37 @@
+@model InventarioTI.Web.Models.Empleado
+
+@{
+    ViewData["Title"] = "Detalle del empleado";
+}
+
+<h1>@Model.Nombres @Model.Apellidos</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Documento)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Documento)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Correo)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Correo)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Cargo)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Cargo)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Area)</dt>
+    <dd class="col-sm-9">@Model.Area?.Nombre</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">
+        @if (Model.Activo)
+        {
+            <span class="badge bg-success">Activo</span>
+        }
+        else
+        {
+            <span class="badge bg-secondary">Inactivo</span>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>

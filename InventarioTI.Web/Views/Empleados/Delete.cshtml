@@ -1,0 +1,27 @@
+@model InventarioTI.Web.Models.Empleado
+
+@{
+    ViewData["Title"] = "Borrar empleado";
+}
+
+<h1>Borrar empleado</h1>
+
+<div class="alert alert-warning">
+    ¿Seguro que quieres borrar a <strong>@Model.Nombres @Model.Apellidos</strong>? Esta acción no se puede deshacer.
+    <br />
+    Si el empleado salió de la empresa, es mejor <strong>editarlo y marcarlo como inactivo</strong>, para conservar su historial.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Documento)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Documento)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Area)</dt>
+    <dd class="col-sm-9">@Model.Area?.Nombre</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sí, borrar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
