@@ -56,6 +56,7 @@ namespace InventarioTI.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Nombres,Apellidos,Documento,Correo,Cargo,Activo,AreaId")] Empleado empleado)
         {
+            NormalizarTextos(empleado);
             await ValidarDocumentoUnicoAsync(empleado);
 
             if (ModelState.IsValid)
@@ -96,6 +97,7 @@ namespace InventarioTI.Web.Controllers
             {
                 return NotFound();
             }
+            NormalizarTextos(empleado);
 
             await ValidarDocumentoUnicoAsync(empleado);
 
@@ -163,6 +165,14 @@ namespace InventarioTI.Web.Controllers
         {
             ViewData["AreaId"] = new SelectList(
                 _context.Areas.OrderBy(a => a.Nombre), "Id", "Nombre", areaSeleccionada);
+        }
+                // Quita los espacios sobrantes al inicio y al final de los textos
+        private static void NormalizarTextos(Empleado empleado)
+        {
+            empleado.Nombres = empleado.Nombres?.Trim() ?? string.Empty;
+            empleado.Apellidos = empleado.Apellidos?.Trim() ?? string.Empty;
+            empleado.Cargo = empleado.Cargo?.Trim();
+            empleado.Correo = empleado.Correo?.Trim();
         }
 
         // Revisa si ya existe OTRO empleado con el mismo documento
